@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Car Cabin Safety Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js is used for temperature trend visualization. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Smart Car Cabin Safety Monitor</h1>
+      <p>Real-time cabin safety monitoring dashboard</p>
+    </div>
+  
+    <div class="header-actions">
+      <div id="modeBadge" class="mode-badge">Loading...</div>
+      <button id="adminButton" onclick="window.location.href='/admin'" style="display:none;">Admin Panel</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top summary layout -->
+    <section class="top-dashboard-grid">
+      <div class="status-card main-status large-safety-card" id="safetyCard">
+        <h2>Cabin Safety Status</h2>
+        <div id="safetyStatus" class="status-text">--</div>
+        <p id="lastUpdated">Last updated: --</p>
+      </div>
+    
+      <div class="right-dashboard-grid">
+        <div class="status-card metric-card">
+          <h3>Temperature</h3>
+          <p><span id="temperature">--</span> °C</p>
+        </div>
+    
+        <div class="status-card metric-card">
+          <h3>Humidity</h3>
+          <p><span id="humidity">--</span> %</p>
+        </div>
+    
+        <div class="status-card metric-card">
+          <h3>Motion</h3>
+          <p id="motion">--</p>
+        </div>
+    
+        <div class="status-card air-quality-card compact-special-card">
+          <h3>Air Quality</h3>
+          <div class="air-quality-value" id="airQualityValue">--</div>
+          <div class="air-quality-status" id="airQuality">--</div>
+          <div class="aq-bar">
+            <div class="aq-indicator" id="airQualityIndicator"></div>
+          </div>
+        </div>
+    
+        <div class="status-card gas-alert-card" id="gasAlertCard">
+          <h3>Gas Leakage</h3>
+          <div class="gas-alert-status" id="gasStatus">
+            SAFE
+          </div>
+          <p class="gas-alert-description" id="gasDescription">
+            No gas leakage detected inside the car cabin.
+          </p>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="settings-chat-grid">
+      <div class="controls">
+        <h2>System Settings</h2>
+    
+        <div class="vertical-control-grid">
+          <label>
+            Mode
+            <select id="mode">
+              <option value="parking">Parking Mode</option>
+              <option value="driving">Driving Mode</option>
+            </select>
+          </label>
+    
+          <label>
+            Warning Temperature
+            <input type="number" id="warningTemp" />
+          </label>
+    
+          <label>
+            Danger Temperature
+            <input type="number" id="dangerTemp" />
+          </label>
+    
+          <label>
+            Air Quality Warning
+            <input type="number" id="mq135Warning" />
+          </label>
+    
+          <label>
+            Air Quality Danger
+            <input type="number" id="mq135Danger" />
+          </label>
+        </div>
+    
+        <button onclick="saveSettings()">Save Settings</button>
+      </div>
+    
+      <section class="chat-section">
+        <h2>AI Safety Assistant</h2>
+      
+        <p class="section-subtitle">
+          Ask questions about cabin status, alerts, sensor readings, air quality, or gas leakage.
+        </p>
+      
+        <div class="chat-box" id="chatBox">
+      
+          <div class="chat-message assistant">
+            Hi, I can explain the latest cabin safety status and alerts.
+          </div>
+      
+        </div>
+      
+        <div class="chat-input-row">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask: Why is the cabin status Danger?"
+            onkeydown="handleChatEnter(event)"
+          />
+      
+          <button onclick="sendChatMessage()">
+            Ask
+          </button>
+        </div>
+      
+        <div class="quick-questions">
+          <button onclick="askQuickQuestion('Why is the cabin status Danger?')">
+            Why Danger?
+          </button>
+      
+          <button onclick="askQuickQuestion('What does MQ135 value mean?')">
+            MQ135 Meaning
+          </button>
+      
+          <button onclick="askQuickQuestion('Summarize today’s alerts.')">
+            Summarize Alerts
+          </button>
+      
+          <button onclick="askQuickQuestion('What should I do if gas leakage is detected?')">
+            Gas Leakage Action
+          </button>
+      
+          <button onclick="askQuickQuestion('Explain the latest sensor readings.')">
+            Latest Readings
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Multi-sensor dashboard graph -->
+    <section class="chart-section">
+      <h2>Sensor Dashboard</h2>
+      <p class="section-subtitle">Temperature, humidity, and air-quality values over time</p>
+      <canvas id="sensorDashboardChart"></canvas>
+    </section>
+  
+    <!-- Event dashboard -->
+    <section class="events-section">
+      <h2>Important Event Logs</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Mode</th>
+            <th>Event</th>
+            <th>Severity</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody id="eventTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

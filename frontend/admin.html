@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel | Cabin Safety Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Admin Panel</h1>
+      <p>Review important safety events and database readings</p>
+    </div>
+    <div class="header-actions">
+      <button onclick="window.location.href='/'">Dashboard</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="events-section">
+      <div class="admin-section-header">
+        <h2>Important Event Logs</h2>
+
+        <label class="filter-box">
+          Severity
+          <select id="severityFilter" onchange="applyFilters()">
+            <option value="all">All</option>
+            <option value="Danger">Danger</option>
+            <option value="Warning">Warning</option>
+          </select>
+        </label>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Mode</th>
+            <th>Event</th>
+            <th>Severity</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody id="adminEventTable"></tbody>
+      </table>
+
+      <div class="pagination">
+        <button onclick="previousEventPage()">Previous</button>
+        <span id="eventPageInfo">Page 1</span>
+        <button onclick="nextEventPage()">Next</button>
+      </div>
+    </section>
+
+    <section class="events-section">
+      <h2>Recent Database Readings</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Mode</th>
+            <th>Temp</th>
+            <th>Humidity</th>
+            <th>Motion</th>
+            <th>MQ135</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="adminReadingTable"></tbody>
+      </table>
+
+      <div class="pagination">
+        <button onclick="previousReadingPage()">Previous</button>
+        <span id="readingPageInfo">Page 1</span>
+        <button onclick="nextReadingPage()">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allEvents = [];
+    let filteredEvents = [];
+    let allReadings = [];
+
+    let eventPage = 1;
+    let readingPage = 1;
+    const rowsPerPage = 10;
+
+    async function loadAdminData() {
+      const eventsResponse = await fetch("/api/admin/events");
+      const readingsResponse = await fetch("/api/admin/readings");
+
+      if (!eventsResponse.ok || !readingsResponse.ok) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      allEvents = await eventsResponse.json();
+      allReadings = await readingsResponse.json();
+
+      applyFilters();
+      renderReadings();
+    }
+
+    function applyFilters() {
+      const severity = document.getElementById("severityFilter").value;
+
+      if (severity === "all") {
+        filteredEvents = allEvents;
+      } else {
+        filteredEvents = allEvents.filter(event => event.severity === severity);
+      }
+
+      eventPage = 1;
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const start = (eventPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      const pageItems = filteredEvents.slice(start, end);
+
+      document.getElementById("adminEventTable").innerHTML = pageItems.map(event => `
+        <tr>
+          <td>${event.timestamp}</td>
+          <td>${event.mode}</td>
+          <td>${event.event_type}</td>
+          <td><span class="severity-pill ${event.severity.toLowerCase()}">${event.severity}</span></td>
+          <td>${event.message}</td>
+        </tr>
+      `).join("");
+
+      const totalPages = Math.max(1, Math.ceil(filteredEvents.length / rowsPerPage));
+      document.getElementById("eventPageInfo").innerText = `Page ${eventPage} of ${totalPages}`;
+    }
+
+    function renderReadings() {
+      const start = (readingPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      const pageItems = allReadings.slice(start, end);
+
+      document.getElementById("adminReadingTable").innerHTML = pageItems.map(item => `
+        <tr>
+          <td>${item.timestamp}</td>
+          <td>${item.mode}</td>
+          <td>${item.temperature}</td>
+          <td>${item.humidity}</td>
+          <td>${item.motion === 1 ? "Detected" : "No Motion"}</td>
+          <td>${item.mq135}</td>
+          <td>${item.safety_status}</td>
+        </tr>
+      `).join("");
+
+      const totalPages = Math.max(1, Math.ceil(allReadings.length / rowsPerPage));
+      document.getElementById("readingPageInfo").innerText = `Page ${readingPage} of ${totalPages}`;
+    }
+
+    function nextEventPage() {
+      const totalPages = Math.ceil(filteredEvents.length / rowsPerPage);
+      if (eventPage < totalPages) {
+        eventPage++;
+        renderEvents();
+      }
+    }
+
+    function previousEventPage() {
+      if (eventPage > 1) {
+        eventPage--;
+        renderEvents();
+      }
+    }
+
+    function nextReadingPage() {
+      const totalPages = Math.ceil(allReadings.length / rowsPerPage);
+      if (readingPage < totalPages) {
+        readingPage++;
+        renderReadings();
+      }
+    }
+
+    function previousReadingPage() {
+      if (readingPage > 1) {
+        readingPage--;
+        renderReadings();
+      }
+    }
+
+    async function logout() {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.href = "/login.html";
+    }
+
+    loadAdminData();
+  </script>
+</body>
+</html>

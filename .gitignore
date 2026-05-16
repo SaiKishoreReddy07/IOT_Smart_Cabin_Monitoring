@@ -1,0 +1,6 @@
+.env
+venv/
+__pycache__/
+*.pyc
+backend/cabin_safety.db
+.DS_Store

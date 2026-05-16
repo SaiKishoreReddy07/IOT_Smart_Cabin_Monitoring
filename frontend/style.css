@@ -1,0 +1,639 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+header {
+  background: #111827;
+  color: white;
+  padding: 24px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  margin: 6px 0 0;
+  color: #cbd5e1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mode-badge {
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #334155;
+  font-weight: bold;
+}
+
+main {
+  padding: 28px;
+}
+
+/* ---------- TOP DASHBOARD LAYOUT ---------- */
+
+.top-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.85fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.status-card {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.large-safety-card {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.large-safety-card h2 {
+  font-size: 30px;
+  margin-top: 0;
+}
+
+.large-safety-card .status-text {
+  font-size: 72px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+
+.right-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 170px 170px;
+  gap: 18px;
+}
+
+.metric-card h3 {
+  font-size: 16px;
+  color: #64748b;
+  margin-top: 0;
+}
+
+.metric-card p {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.safe {
+  color: #15803d;
+}
+
+.warning {
+  color: #ca8a04;
+}
+
+.danger {
+  color: #dc2626;
+}
+
+.safe-card {
+  background: linear-gradient(135deg, #dcfce7, #ffffff);
+  border-left: 8px solid #16a34a;
+}
+
+.warning-card {
+  background: linear-gradient(135deg, #ffedd5, #ffffff);
+  border-left: 8px solid #f97316;
+}
+
+.danger-card {
+  background: linear-gradient(135deg, #fee2e2, #ffffff);
+  border-left: 8px solid #dc2626;
+}
+
+/* ---------- AIR QUALITY CARD ---------- */
+
+.air-quality-card {
+  grid-column: span 2;
+  background: #4791e6;
+  color: white;
+}
+
+.air-quality-card h3 {
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0;
+}
+
+.air-quality-value {
+  font-size: 36px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.air-quality-status {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.aq-bar {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #22c55e 0%,
+    #facc15 35%,
+    #f97316 55%,
+    #ef4444 75%,
+    #7f1d1d 100%
+  );
+  margin: 18px 0;
+}
+
+.aq-indicator {
+  position: absolute;
+  top: -5px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border: 3px solid #334155;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.aq-description {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #e5e7eb;
+  line-height: 1.4;
+}
+
+/* ---------- GAS CARD ---------- */
+
+.gas-card {
+  grid-column: span 1;
+  background: #172554;
+  color: white;
+}
+
+.gas-card h3 {
+  color: #bfdbfe;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0;
+}
+
+.gas-value {
+  font-size: 36px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.gas-status {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.gas-bar {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #22c55e 0%,
+    #facc15 40%,
+    #f97316 65%,
+    #ef4444 100%
+  );
+  margin: 18px 0;
+}
+
+.gas-indicator {
+  position: absolute;
+  top: -5px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border: 3px solid #1e3a8a;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.gas-description {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #dbeafe;
+  line-height: 1.4;
+}
+
+/* ---------- SECTIONS ---------- */
+
+.controls,
+.chart-section,
+.events-section {
+  margin-top: 28px;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.section-subtitle {
+  color: #64748b;
+  margin-top: -8px;
+}
+
+/* ---------- SETTINGS ---------- */
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.control-grid label {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  gap: 8px;
+}
+
+input,
+select {
+  height: 44px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+button {
+  /* margin-top: 10px; */
+  padding: 12px 20px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* ---------- TABLES ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #f8fafc;
+}
+
+/* ---------- ADMIN ---------- */
+
+.admin-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.filter-box {
+  min-width: 220px;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pagination {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.pagination button {
+  padding: 10px 18px;
+}
+
+.severity-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.severity-pill.danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.severity-pill.warning {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+/* ---------- LOGIN ---------- */
+
+.login-body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #111827, #1e3a8a);
+}
+
+.login-card {
+  width: 380px;
+  background: white;
+  padding: 34px;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.login-card h1 {
+  margin: 0;
+  color: #111827;
+}
+
+.login-card p {
+  color: #64748b;
+}
+
+.login-card input {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 18px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-size: 16px;
+}
+
+.login-error {
+  color: #dc2626 !important;
+  font-weight: bold;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1100px) {
+  .top-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .right-dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .air-quality-card,
+  .gas-card {
+    grid-column: span 1;
+  }
+
+  .control-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+/* ---------- GAS ALERT CARD ---------- */
+.gas-alert-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 170px;
+  padding: 24px 28px;
+  transition: 0.3s ease;
+}
+
+.gas-alert-card h3 {
+  margin: 0 0 18px 0;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #64748b;
+}
+
+.gas-alert-status {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 14px 0;
+  line-height: 1.1;
+}
+
+.gas-alert-description {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.45;
+  margin: 0;
+  color: #334155;
+}
+
+.gas-safe {
+  background: linear-gradient(135deg, #dcfce7, #ffffff);
+  border-left: 8px solid #16a34a;
+}
+
+.gas-safe .gas-alert-status {
+  color: #15803d;
+}
+
+.gas-danger {
+  background: linear-gradient(135deg, #fee2e2, #ffffff);
+  border-left: 8px solid #dc2626;
+}
+
+.gas-danger .gas-alert-status {
+  color: #dc2626;
+}
+
+#gasAlertCard.gas-safe {
+  background: linear-gradient(135deg, #dcfce7, #ffffff) !important;
+  border-left: 8px solid #16a34a !important;
+}
+
+#gasAlertCard.gas-safe #gasStatus {
+  color: #15803d !important;
+}
+
+#gasAlertCard.gas-danger {
+  background: linear-gradient(135deg, #fee2e2, #ffffff) !important;
+  border-left: 8px solid #dc2626 !important;
+}
+
+#gasAlertCard.gas-danger #gasStatus {
+  color: #dc2626 !important;
+}
+
+/* settings and chat */
+.settings-chat-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.settings-chat-grid .controls,
+.settings-chat-grid .chat-section {
+  margin-top: 0;
+}
+
+.vertical-control-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vertical-control-grid label {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  gap: 8px;
+}
+
+.chat-section {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-box {
+  flex: 1;
+
+  min-height: 420px;
+  max-height: 420px;
+
+  overflow-y: auto;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  padding: 16px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  scroll-behavior: smooth;
+}
+
+.chat-message {
+  max-width: 85%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  background: #2563eb;
+  color: white;
+}
+
+.chat-message.assistant {
+  align-self: flex-start;
+  background: white;
+  border: 1px solid #e5e7eb;
+  color: #1f2937;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input-row input {
+  flex: 1;
+}
+
+.quick-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.quick-questions button {
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+
+@media (max-width: 1000px) {
+  .settings-chat-grid {
+    grid-template-columns: 1fr;
+  }
+}
